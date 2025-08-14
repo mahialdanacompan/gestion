@@ -1,0 +1,63 @@
+<div id="formularioNuevaMarca" *ngIf="habilitar">
+    <div class="container">
+        <h3>{{ isEdit ? 'Editar Técnico' : 'Nuevo Técnico' }}</h3>
+        <form id="formNuevoTec" (submit)="isEdit ? updateTecnico(tecnicoId!) : cargarTecnico()">
+            <input type="hidden" [(ngModel)]="tecnicoId" name="tecnicoId" />
+            <div class="form-group row">
+                <label for="nombreTec" class="col-form-label col-sm-1">Nombre:</label>
+                <div class="col-sm-3">
+                    <input type="text" class="form-control" id="nombretec" name="nombretec" required
+                        [(ngModel)]="nombreTec">
+                </div>
+                <div class="col-sm-4">
+                    <button type="submit" class="btn btn-primary">{{ isEdit ? 'Actualizar' : 'Guardar' }}</button>
+                    <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+                </div>
+            </div>
+            <br>
+
+            <div class="form-group row">
+                <label class="col-form-label col-sm-1">Estado:</label>
+                <div class="col-sm-3">
+                    <span *ngIf="habilitado" class="text-success">✔ Habilitado</span>
+                    <span *ngIf="!habilitado" class="text-danger">❌ Deshabilitado</span>
+                </div>
+                <div class="col-sm-4">
+                    <button type="button" class="btn btn-info" (click)="habilitado = !habilitado">
+                        {{ habilitado ? 'Deshabilitar' : 'Habilitar' }}
+                    </button>
+                </div>
+            </div>
+        </form>
+        <hr>
+    </div>
+</div>
+
+
+<div class="container">
+    <h2 class="mt-4 mb-3">Lista de tecnicos</h2>
+    <button class="btn btn-primary mb-3" (click)="habilitar = true">Nuevo</button>
+    <table id="tecnicosTable" class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Habilitado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let tecnico of tecnicos">
+                <td>{{ tecnico.id_tecnico }}</td>
+                <td>{{ tecnico.nombreTec }}</td>
+                <td>{{ tecnico.habilitado}}</td>
+                <td>
+                    <button type="button" class="btn btn-warning" (click)="editarTec(tecnico)">Editar</button>
+
+                    <button type="button" class="btn btn-danger"
+                        (click)="eliminarTec(tecnico.id_tecnico)">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

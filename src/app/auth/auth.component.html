@@ -1,0 +1,14 @@
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title">Login</h5>
+    </div>
+    <div class="card-body">
+        <form (ngSubmit)="onSubmit()">
+            <input class="form-control" name="username" placeholder="Username" [(ngModel)]="usuario.username">
+            <input class="form-control" type="password" name="password" placeholder="Password"
+                [(ngModel)]="usuario.password">
+
+            <button class="btn btn-primary" type="submit">Iniciar Sesion</button>
+        </form>
+    </div>
+</div>                                                                              

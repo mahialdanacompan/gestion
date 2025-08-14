@@ -1,0 +1,33 @@
+.card {
+    width: 350px; /* Ancho del cuadrado */
+    margin: 50px auto; /* Centrar horizontalmente y dar espacio arriba */
+    border: 1px solid #ccc; /* Borde ligero */
+    border-radius: 8px; /* Bordes redondeados */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para un efecto de elevación */
+}
+
+.card-header {
+    background-color: #007bff; /* Color de fondo del encabezado */
+    color: white; /* Color del texto */
+    text-align: center; /* Centrar texto */
+    padding: 10px; /* Espaciado interno */
+    border-top-left-radius: 8px; /* Bordes redondeados en la parte superior */
+    border-top-right-radius: 8px;
+}
+
+.card-body {
+    padding: 20px; /* Espaciado interno del cuerpo */
+}
+
+.form-control {
+    width: 100%; /* Ancho completo para los inputs */
+    margin: 10px 0; /* Espaciado vertical entre inputs */
+    padding: 10px; /* Espaciado interno adicional para mayor comodidad */
+    font-size: 1rem; /* Aumentar el tamaño de fuente */
+}
+
+.btn-primary {
+    width: 100%; /* Botón de ancho completo */
+    padding: 10px; /* Espaciado interno del botón */
+    font-size: 1rem; /* Aumentar el tamaño de fuente del botón */
+}

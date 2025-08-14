@@ -1,0 +1,90 @@
+<div class="container">
+    <h2>Buscar por: </h2>
+    <div class="container mt-4">
+        <form>
+            <div class="row mb-2">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <label for="buscar_pedido_id" class="form-label me-3"> Orden:</label>
+                        <input type="number" class="form-control" id="buscar_pedido_id" name="buscar_pedido_id"
+                            [(ngModel)]="idPedido" placeholder="Introduzca N° orden"
+                            (keyup.enter)="buscarPedidoPorId()">
+                        <button class="btn btn-primary ms-2" type="button" (click)="buscarPedidoPorId()">Buscar</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <label for="buscar_pedido_clave" class="form-label me-3">Orden Ext:</label>
+                        <input type="number" class="form-control" id="buscar_pedido_clave" name="buscar_pedido_clave"
+                            [(ngModel)]="claveExterna" placeholder="Introduzca N° externo"
+                            (keyup.enter)="buscarPedidoPorClaveExterna()">
+                        <button class="btn btn-primary ms-2" type="button"
+                            (click)="buscarPedidoPorClaveExterna()">Buscar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-md-4">
+                    <div class="d-flex align-items-center">
+                        <label for="buscar_pedido_domicilio" class="form-label me-3">Domicilio:</label>
+                        <input type="text" class="form-control" id="buscar_pedido_domicilio"
+                            name="buscar_pedido_domicilio" placeholder="Introduzca domicilio"
+                            [(ngModel)]="buscarDomicilio" (input)="filtrarPedidosPorDomicilio()">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex align-items-center">
+                        <label for="buscar_pedido_numero" class="form-label me-3">Telofono:</label>
+                        <input type="text" class="form-control" id="buscar_pedido_numero" name="buscar_pedido_numero"
+                            placeholder="Introduzca número telefónico o celular" [(ngModel)]="buscarNumero"
+                            (input)="filtrarPedidosPorNumero()">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex align-items-center">
+                        <label for="buscar_pedido_nombre_apellido" class="form-label me-3">Nombre:</label>
+                        <input type="text" class="form-control" id="buscar_pedido_nombre_apellido"
+                            name="buscar_pedido_nombre_apellido" placeholder="Introduzca nombre y apellido"
+                            [(ngModel)]="buscarNombreApellido" (input)="filtrarPedidosPorNombreApellido()">
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <hr>
+    <h2 class="mt-4 mb-3">Lista Pedidos</h2>
+    <table id="estadosTable" class="table table-striped">
+        <thead>
+            <tr>
+                <th class="resizable-column" style="width: 10%;">Fecha</th>
+                <th class="resizable-column" style="width: 10%;">Pedido</th>
+                <th class="resizable-column" style="width: 10%;">N° Ext.</th>
+                <th class="resizable-column" style="width: 15%;">Cliente</th>
+                <th class="resizable-column" style="width: 10%;">Localidad</th>
+                <th class="resizable-column" style="width: 15%;">Domicilio</th>
+                <th class="resizable-column" style="width: 10%;">Telefonos</th>
+                <th class="resizable-column" style="width: 10%;">Entidad</th>
+                <th class="resizable-column" style="width: 10%;">Cargo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let pedido of pedidos | paginate: { itemsPerPage: 10, currentPage: p }"
+                (click)="verEditarPedido(pedido.id_pedido)">
+                <td style="width: 10%;">{{ pedido.fecha_inicio | date:'dd/MM/yyyy' }}</td>
+                <td style="width: 10%;">{{ pedido.id_pedido}}</td>
+                <td style="width: 10%;">{{ pedido.clave_ext }}</td>
+                <td style="width: 15%;">{{ pedido.cliente.nombreCli }} {{pedido.cliente.apellidoCli}}</td>
+                <td style="width: 10%;">{{pedido.cliente.domicilio.localidad}}</td>
+                <td style="width: 15%;">{{pedido.cliente.domicilio.calle}} {{pedido.cliente.domicilio.altura}}
+                    {{pedido.cliente.domicilio.piso}}</td>
+                <td style="width: 10%;">{{pedido.cliente.telefono}} - {{pedido.cliente.celular}}</td>
+                <td style="width: 10%;">{{pedido.entidad.nombreEnt}}</td>
+                <td style="width: 10%;">{{ pedido.cargo.nombreCargo }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-center">
+        <pagination-controls (pageChange)="p = $event"></pagination-controls>
+    </div>
+</div>

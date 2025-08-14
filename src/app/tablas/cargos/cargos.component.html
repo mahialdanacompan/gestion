@@ -1,0 +1,44 @@
+<div id="formularioNuevaMarca" *ngIf="habilitar">
+    <div class="container">
+        <h3>Nuevo Cargo</h3>
+        <form id="formNuevaMarca" (submit)="cargarCargos()">
+            <div class="form-group row">
+                <label for="nombreCargo" class="col-form-label col-sm-2">Nombre:</label>
+                <div class="col-sm-6">
+                    <input type="text" class="form-control" id="nombreCargo" name="nombreCargo" required
+                        [(ngModel)]="nombreCargo">
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-10 offset-sm-2">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" (click)="habilitar = false">Cancelar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div class="container">
+    <h2 class="mt-4 mb-3">Lista de Cargos</h2>
+    <button class="btn btn-primary mb-3" (click)="habilitar = true">Nuevo</button>
+    <table id="cargoTable" class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let cargo of cargos">
+                <td>{{ cargo.id_cargo }}</td>
+                <td>{{ cargo.nombreCargo }}</td>
+                <td>
+                    <button type="button" class="btn btn-danger" (click)="eliminarCargo(cargo.id_cargo)">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
